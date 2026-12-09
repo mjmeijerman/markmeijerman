@@ -119,7 +119,9 @@ a:focus-visible, summary:focus-visible {
 }
 .site-header nav ul {
   display: flex;
-  flex-wrap: wrap;
+  /* De taalschakelaar is het laatste item; zonder nowrap breekt alleen die naar
+     een derde regel zodra de Engelse labels niet meer passen. */
+  flex-wrap: nowrap;
   gap: .1rem;
   margin: 0;
   padding: 0;
