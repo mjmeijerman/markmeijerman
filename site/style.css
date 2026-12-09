@@ -103,7 +103,8 @@ a:focus-visible, summary:focus-visible {
   letter-spacing: -.01em;
 }
 .brand .mark {
-  width: 1.6rem;
+  /* Breeder dan hoog: twee letters in een vierkant van 1.6rem worden een klomp. */
+  width: 2.05rem;
   height: 1.6rem;
   border-radius: .45rem;
   background: var(--accent);
@@ -111,8 +112,10 @@ a:focus-visible, summary:focus-visible {
   display: grid;
   place-items: center;
   font-family: var(--serif);
-  font-size: .95rem;
+  font-size: .82rem;
+  letter-spacing: -.02em;
   line-height: 1;
+  padding-right: .02em; /* compenseert de negatieve letterafstand */
 }
 .site-header nav ul {
   display: flex;
