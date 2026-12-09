@@ -1,0 +1,148 @@
+name: Deploy site
+
+# Push naar main met een wijziging in site/ (of in dit bestand) zet de site live.
+# Met de hand starten kan ook, bijvoorbeeld om terug te rollen naar een eerdere commit:
+#   gh workflow run deploy.yml --ref main -f ref=<sha>
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Commit-sha of tag om te deployen (leeg = de nieuwste commit van de gekozen branch).'
+        required: false
+        default: ''
+
+# De runner leest de repo en niets meer: geen write-token, geen PR-rechten.
+permissions:
+  contents: read
+
+# Twee deploys tegelijk naar dezelfde webroot overschrijven elkaar halverwege;
+# de nieuwste wint en de oude wordt afgebroken.
+concurrency:
+  group: deploy-markmeijerman
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: rsync site/ naar vps1
+    runs-on: ubuntu-latest
+    # 'production' bestaat nog niet in de repo; GitHub maakt hem bij de eerste run
+    # zonder goedkeuringsstap aan en geeft je daarna deployment-historie.
+    # Zet Mark later "required reviewers" aan, dan wacht de job op hem — dat is de bedoeling.
+    environment: production
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # De site heeft geen submobules en de job mag niet met het token pushen.
+          persist-credentials: false
+          # Bij workflow_dispatch met een ref: die ref, anders de commit die de push triggerde.
+          ref: ${{ inputs.ref || github.sha }}
+
+      # Poort 1: alles of niets. Een ontbrekend secret moet hier stoppen, niet
+      # halverwege de rsync — dan staat de webroot half leeg (--delete!).
+      - name: Controleer de vijf secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          ontbreekt=0
+          for naam in DEPLOY_HOST DEPLOY_USER DEPLOY_PATH DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            waarde="${!naam-}"
+            # Witregels en spaties die bij het plakken meekomen weghalen voor de leegtest.
+            waarde="$(printf '%s' "$waarde" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+            if [ -z "$waarde" ]; then
+              printf '::error title=Secret %s ontbreekt::Zet %s in Settings > Secrets and variables > Actions (zie site/README.md).\n' "$naam" "$naam"
+              ontbreekt=1
+            fi
+          done
+          if [ "$ontbreekt" -ne 0 ]; then
+            echo 'Deploy afgebroken: geen enkele wijziging is naar de server gestuurd.'
+            exit 1
+          fi
+          echo 'Alle vijf secrets zijn gezet.'
+
+      - name: Zet de SSH-sleutel neer
+        shell: bash
+        run: |
+          set -euo pipefail
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          # Leest de sleutel en gooit de afgeleide publieke sleutel weg: zo faalt een
+          # verkeerd geplakte sleutel hier met "invalid format" in plaats van bij de ssh.
+          ssh-keygen -y -f "$HOME/.ssh/id_ed25519" > /dev/null
+
+      - name: Pin known_hosts
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          # Zonder entry voor deze host weigert ssh straks (StrictHostKeyChecking=yes);
+          # liever hier een naamloze fout dan een halve deploy.
+          if ! ssh-keygen -F "$DEPLOY_HOST" -f "$HOME/.ssh/known_hosts" > /dev/null; then
+            echo "::error title=known_hosts mist $DEPLOY_HOST::Genereer de regel met 'ssh-keyscan -H $DEPLOY_HOST' op je eigen machine en zet hem in DEPLOY_KNOWN_HOSTS."
+            exit 1
+          fi
+
+      - name: Deploy site/ naar de webroot
+        shell: bash
+        run: |
+          set -euo pipefail
+          # De schuine streep achter site/ en achter DEPLOY_PATH is functioneel:
+          # zonder die strepen maakt rsync site/ *in* de webroot aan in plaats van
+          # de inhoud ernaartoe te zetten, en dan ruimt --delete niets op.
+          # --delete raakt alleen wat onder de webroot valt; de map erbuiten blijft
+          # ongemoeid (bewezen met een droge run, zie het rapport bij deze wijziging).
+          # README.md gaat niet mee: dat zijn deploy-notities, geen webinhoud.
+          rsync -az --delete --chmod=D755,F644 --exclude 'README.md' \
+            -e "ssh -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            site/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
+
+      - name: Rooktest op de vier namen
+        shell: bash
+        run: |
+          set -euo pipefail
+          # nginx cachet niets, maar DNS en de eerste TLS-handshake kunnen even
+          # haperen: drie pogingen, daarna is het echt stuk.
+          haal() {
+            local url="$1" poging=1
+            until curl -fsS --max-time 10 -H 'Cache-Control: no-cache' "$url"; do
+              if [ "$poging" -ge 3 ]; then
+                echo "::error title=Rooktest faalde::$url gaf na drie pogingen geen bruikbaar antwoord."
+                return 1
+              fi
+              poging=$((poging + 1))
+              sleep 3
+            done
+          }
+          # Hard: de canonieke naam moet de nieuwe pagina serveren.
+          haal 'https://markmeijerman.nl/' | grep -q 'Mark Meijerman' \
+            || { echo "::error title=Rooktest faalde::markmeijerman.nl serveert de nieuwe index.html niet."; exit 1; }
+          code="$(curl -fsS -o /dev/null --max-time 10 -w '%{http_code}' 'https://markmeijerman.nl/style.css')"
+          [ "$code" = '200' ] \
+            || { echo "::error title=Rooktest faalde::markmeijerman.nl/style.css gaf $code, verwacht 200."; exit 1; }
+          echo 'markmeijerman.nl: index.html en style.css OK'
+          # Zacht: de andere drie namen en de README-check zijn een waarneming, geen
+          # poort. Een naam die nog niet in DNS staat mag de deploy van de canonieke
+          # site niet tegenhouden; je ziet het als waarschuwing in de run.
+          for host in www.markmeijerman.nl markmeijerman.eu www.markmeijerman.eu; do
+            code="$(curl -s -o /dev/null --max-time 10 -w '%{http_code}' "https://$host/")"
+            if [ "$code" = '200' ]; then echo "$host: 200";
+            else echo "::warning title=$host antwoordt niet::HTTP $code"; fi
+          done
+          code="$(curl -s -o /dev/null --max-time 10 -w '%{http_code}' 'https://markmeijerman.nl/README.md')"
+          case "$code" in
+            404|403) echo 'README.md staat niet op het web.' ;;
+            *) echo "::warning title=README.md vindbaar::https://markmeijerman.nl/README.md gaf $code." ;;
+          esac
