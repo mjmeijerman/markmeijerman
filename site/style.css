@@ -195,24 +195,19 @@ section:first-child { border-top: 0; }
 
 .services { display: grid; gap: 1.25rem; margin-top: 2rem; }
 .service {
+  display: flex;
+  flex-direction: column;
   background: var(--paper-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: clamp(1.25rem, 3vw, 1.75rem);
   box-shadow: var(--shadow);
 }
-a.service {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  transition: border-color .14s ease, transform .14s ease;
-}
-a.service:hover,
-a.service:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
 .service h3 { margin-bottom: .75rem; }
-.service h3 span { color: var(--accent); }
 .service p { color: var(--ink-soft); margin: 0 0 .6rem; font-size: .99rem; }
 .service p:last-child { margin-bottom: 0; }
+.service p.service-cta { margin: auto 0 0; padding-top: .6rem; }
+.service-cta .button { font-size: .95rem; }
 
 /* Bewijs */
 
