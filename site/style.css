@@ -152,8 +152,7 @@ h2 { font-size: clamp(2rem, 3.75vw, 3.4rem); line-height: 1.06; letter-spacing: 
 }
 .service p, #over p:not(.eyebrow), .contact-block p:not(.eyebrow) { margin-top: 1rem; }
 #over { display: grid; grid-template-columns: 2fr 3fr; column-gap: 8%; }
-#over h2 { grid-row: 2 / span 3; }
-#over p:not(.eyebrow) { grid-column: 2; }
+.portrait { display: block; grid-area: 1 / 1 / 3; align-self: center; width: 100%; height: auto; border-radius: 10px; }
 .mail a { font-weight: bold; }
 .mail a:hover { background: var(--ink); }
 .contact-links { margin-top: 1rem; }
@@ -161,6 +160,7 @@ footer .inner { padding-block: 2rem; font-size: .95rem; }
 @media (max-width: 900px) {
   .projects, .services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px 22px; }
   #over { display: block; }
+  .portrait { max-width: 460px; margin-top: 1.5rem; }
   .brand { font-size: 1.25rem; }
 }
 @media (max-width: 740px) {
