@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="x-default" href="https://markmeijerman.nl/">
 <link rel="canonical" href="https://markmeijerman.nl/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -24,15 +24,23 @@
 
 <header class="site-header">
   <div class="inner">
-    <p class="brand"><span class="mark" aria-hidden="true">MM</span> Mark Meijerman</p>
+    <p class="brand"><img class="mark" src="favicon.svg" width="36" height="36" alt=""> Mark Meijerman</p>
     <nav aria-label="Hoofdmenu">
       <ul>
-        <li><a href="#diensten">Diensten</a></li>
         <li><a href="#werk">Werk</a></li>
+        <li><a href="#diensten">Diensten</a></li>
         <li><a href="#over">Over</a></li>
         <li><a class="nav-cta" href="#contact">Contact</a></li>
         <li><a href="en.html" hreflang="en" lang="en">EN</a></li>
       </ul>
+      <details>
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="#werk">Werk</a></li>
+          <li><a href="#diensten">Diensten</a></li>
+          <li><a href="#over">Over</a></li>
+        </ul>
+      </details>
     </nav>
   </div>
 </header>
@@ -40,104 +48,149 @@
 <main id="inhoud">
 
   <section class="hero" aria-labelledby="hero-titel">
-    <p class="eyebrow">Zelfstandig · Halle, Achterhoek</p>
-    <h1 id="hero-titel">Mark Meijerman</h1>
-    <p class="lead">Ik heb tien jaar ervaring met het bouwen en ontwerpen van complexe maatwerk softwaresystemen. Ik denk graag mee over complexe problemen en bouw oplossingen waar je direct mee verder kunt.</p>
-    <p class="actions">
-      <a class="button" href="#contact">Mail me</a>
-      <a class="button secondary" href="#werk">Bekijk het werk</a>
-    </p>
-  </section>
-
-  <section id="diensten" aria-labelledby="diensten-titel">
-    <p class="eyebrow">Diensten</p>
-    <h2 id="diensten-titel">Dit kan ik voor je betekenen</h2>
-
-    <div class="services">
-      <article class="service">
-        <h3>AI- en agentic engineering in je team</h3>
-        <p>Ik help software teams om efficiënter en slimmer te werken met behulp van AI. Samen richten we jullie procesflow in met de gekozen AI-oplossing.</p>
-      </article>
-
-      <article class="service">
-        <h3>Maatwerk software en koppelingen</h3>
-        <p>Ik bouw maatwerk software waar je direct wat aan hebt. Ik schrijf mijn software zo dat andere softwareontwikkelaars er verder mee kunnen.</p>
-      </article>
-
-      <article class="service">
-        <h3>AI-cursussen en coaching</h3>
-        <p>Ik leer ondernemers hoe ze zelf hun website kunnen bouwen met behulp van AI. Ook help ik developers die beter en efficiënter met meerdere agents tegelijk willen werken.</p>
-      </article>
+    <img class="hand" src="img/touch.webp" width="1860" height="845" alt="">
+    <div>
+      <h1 id="hero-titel">Wat ik bouw<span>.</span></h1>
+      <p class="lead">Ik bouw al tien jaar software op maat.<br>Tegenwoordig doe ik dat vanuit Halle, in de Achterhoek.</p>
     </div>
   </section>
 
   <section id="werk" aria-labelledby="werk-titel">
-    <p class="eyebrow">Portfolio</p>
-    <h2 id="werk-titel">Dit heb ik als zelfstandige al gebouwd</h2>
-    <p class="lead">Een aantal producten die ik gebouwd heb.</p>
+    <div class="toolbar">
+      <h2 id="werk-titel">Mijn projecten</h2>
+      <a href="#contact">Mail me ↗</a>
+    </div>
 
     <ul class="projects">
       <li>
         <a class="project" href="https://vakproef.nl" target="_blank" rel="noopener">
+          <span class="art"><img src="img/vakproef.webp" width="1200" height="800" alt=""></span>
           <span class="project-title">Vakproef <span aria-hidden="true">↗</span></span>
+          <span class="project-note">In Vakproef maak je zelf online lessen en toetsen. Ook kun je certificaten toekennen.</span>
           <span class="project-meta">vakproef.nl</span>
-          <span class="project-note">Online leeromgeving. Maak je eigen leermodules en toetsen, en beloon je deelnemers met een certificaat.</span>
         </a>
       </li>
       <li>
         <a class="project" href="https://survivors.markmeijerman.eu" target="_blank" rel="noopener">
+          <span class="art"><img src="img/survivors.webp" width="1200" height="800" alt=""></span>
           <span class="project-title">Survivors <span aria-hidden="true">↗</span></span>
+          <span class="project-note">Hoe ver komen een paar AI-agents als ik me er zo min mogelijk mee bemoei? Dat wilde ik uitproberen met dit eenvoudige spel.</span>
           <span class="project-meta">survivors.markmeijerman.eu</span>
-          <span class="project-note">Een simpel spel, gebouwd als experiment: meerdere agents zijn hiervoor aan het werk gezet met zo min mogelijk menselijke tussenkomst.</span>
         </a>
       </li>
       <li>
         <a class="project" href="https://see-horse.com" target="_blank" rel="noopener">
+          <span class="art"><img src="img/see-horse.webp" width="1536" height="1024" alt=""></span>
           <span class="project-title">See Horse <span aria-hidden="true">↗</span></span>
+          <span class="project-note">Met See Horse wordt je paard in de gaten gehouden. See Horse gebruikt AI om camerabeelden te beoordelen en waarschuwt je als er iets mis lijkt.</span>
           <span class="project-meta">see-horse.com</span>
-          <span class="project-note">Tool om je paard op afstand in de gaten te houden met behulp van AI-beeldherkenning, en om een seintje te krijgen als er iets niet goed gaat.</span>
         </a>
       </li>
       <li>
         <a class="project" href="https://jurysysteem.nl" target="_blank" rel="noopener">
+          <span class="art"><img src="img/jury.webp" width="1200" height="800" alt=""></span>
           <span class="project-title">Jurysysteem <span aria-hidden="true">↗</span></span>
+          <span class="project-note">Slimme oplossing voor het verwerken van scores bij turnwedstrijden. Behalve scoreverwerking kun je ook live de scores online volgen.</span>
           <span class="project-meta">jurysysteem.nl</span>
-          <span class="project-note">Geavanceerd jurysysteem voor turnwedstrijden. Juryleden voeren de scores in en het publiek kijkt live mee.</span>
         </a>
       </li>
       <li>
         <a class="project" href="https://ace-fietsen.nl" target="_blank" rel="noopener">
+          <span class="art"><img src="img/ace.webp" width="1200" height="800" alt=""></span>
           <span class="project-title">Ace Fietsen <span aria-hidden="true">↗</span></span>
+          <span class="project-note">Onderhoud nodig voor je ligfiets of trike? Ace Fietsen is hierin gespecialiseerd.</span>
           <span class="project-meta">ace-fietsen.nl</span>
-          <span class="project-note">Website voor specialistisch onderhoud van ligfietsen en trikes.</span>
         </a>
       </li>
       <li>
         <a class="project" href="https://stikgezellig.nl" target="_blank" rel="noopener">
+          <span class="art"><img src="img/stik.webp" width="1200" height="800" alt=""></span>
           <span class="project-title">Stikgezellig <span aria-hidden="true">↗</span></span>
+          <span class="project-note">Wil je leren naaien? Op de site van dit naaiatelier vind je verschillende cursussen.</span>
           <span class="project-meta">stikgezellig.nl</span>
-          <span class="project-note">Website voor een naaiatelier met cursussen.</span>
+        </a>
+      </li>
+      <li class="meatspace">
+        <a class="project" href="https://meat.meatproxies.net" target="_blank" rel="noopener">
+          <span class="art"><img src="img/meatspace.webp" width="1536" height="1024" alt=""></span>
+          <div>
+            <h3 class="project-title">Ik bouwde mee aan Meatspace <span aria-hidden="true">↗</span></h3>
+            <p class="project-note">Een 3D-kantoor in je browser. Je schuift als worst aan bij de vergadering. Op het beeldschermpje waar je gezicht zou zitten, zie je je eigen webcambeeld.</p>
+            <p class="project-meta">meat.meatproxies.net</p>
+          </div>
         </a>
       </li>
     </ul>
   </section>
 
+  <section id="diensten" aria-labelledby="diensten-titel">
+    <p class="eyebrow">Diensten</p>
+    <h2 id="diensten-titel">Waar kan ik je bij helpen?</h2>
+
+    <div class="services">
+      <article class="service">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="7" cy="10" r="3"/>
+          <path d="M1 21a6 6 0 0 1 12 0m-1-13a3 3 0 0 1 0 6q8 0 8 7M19 1l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>
+        </svg>
+        <h3>AI in je softwareteam</h3>
+        <p>Hebben jullie al een AI-tool gekozen? Ik kijk met jullie mee hoe je nu software bouwt. Samen zoeken we uit welk werk je aan een agent kunt overlaten en passen we jullie werkwijze daarop aan.</p>
+      </article>
+
+      <article class="service">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="3" width="8" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="8" height="7" rx="1.5"/>
+          <path d="M10 6h6q2 0 2 2v6m-4 4H8q-2 0-2-2v-6"/>
+        </svg>
+        <h3>Software op maat en koppelingen</h3>
+        <p>Ik bouw software die past bij hoe je werkt en koppel die aan je bestaande systemen. Ik schrijf de code zo dat een andere ontwikkelaar er straks mee verder kan.</p>
+      </article>
+
+      <article class="service">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="6" cy="13" r="3"/>
+          <path d="M1 22a5 5 0 0 1 10 0M10 3h12v11h-6l-4 4v-4h-1M10 3v4m3 0h6m-6 3h3"/>
+        </svg>
+        <h3>AI-cursussen en coaching</h3>
+        <p>Ik leer je als ondernemer hoe je met AI je eigen website bouwt. Ben je ontwikkelaar? Dan laat ik je zien hoe je meerdere agents tegelijk aan het werk zet zonder het overzicht kwijt te raken.</p>
+      </article>
+
+      <article class="service">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.4 8.4 8 11 4.6-2.6 8-6 8-11V5z"/>
+          <circle cx="11" cy="11" r="3"/>
+          <path d="m13.2 13.2 2.8 2.8"/>
+        </svg>
+        <h3>Controle van AI-gebouwde software</h3>
+        <p>Heb je zelf met AI een app of website gebouwd, maar twijfel je of die veilig is? Ik kijk je software na, leg uit waar de risico’s zitten en adviseer je over verbeteringen.</p>
+      </article>
+    </div>
+  </section>
+
   <section id="over" aria-labelledby="over-titel">
-    <p class="eyebrow">Over mij</p>
-    <h2 id="over-titel">Na tien jaar in dienst, nu zelfstandig ondernemer</h2>
-    <p>Ik heb van april 2016 tot december 2025 gewerkt als senior backend developer en technisch architect. Daarvoor een jaar bij Leaseweb. Het werk bestond uit het bouwen van complexe maatwerk software en het moderniseren van oude applicaties.</p>
-    <p>Ik heb een opleiding gedaan aan de TU Delft: MSc Transport Infrastructure and Logistics en BSc Technische Natuurkunde, met de minor Educatie erbij. Ik heb jaren als turncoach (NOC*NSF 4) met groepen op de mat gestaan, wat in de praktijk betekent dat ik geduldig kan uitleggen.</p>
-    <p>Ik zit in een samenwerkingsverband bij <a href="https://meatproxies.net" target="_blank" rel="noopener">meatproxies.net</a> met twee andere ontwikkelaars van hoog niveau. We bouwen maatwerk software, eigen producten, koppelingen en geven advies.</p>
+    <div>
+      <p class="eyebrow">Over mij</p>
+      <h2 id="over-titel">Na tien jaar in loondienst werk ik nu voor mezelf</h2>
+    </div>
+    <img class="portrait" src="img/portret.webp" width="1000" height="800" loading="lazy" alt="Portret van Mark Meijerman">
+    <div>
+      <p>Van april 2016 tot december 2025 werkte ik als senior backend developer en technisch architect. Ik bouwde complexe software op maat en moderniseerde bestaande applicaties. Daarvoor werkte ik een jaar bij Leaseweb.</p>
+      <p>Ik stond jarenlang als turncoach (NOC*NSF 4) op de mat. Daar leerde ik om iets geduldig uit te leggen, ook als ik het de tweede keer anders moet vertellen. Aan de TU Delft deed ik de bachelor Technische Natuurkunde met een minor Educatie en de master Transport Infrastructure and Logistics.</p>
+      <p>Bij <a href="https://meatproxies.net" target="_blank" rel="noopener">meatproxies.net</a> werk ik samen met twee andere ervaren ontwikkelaars. We bouwen onze eigen producten en maken software op maat en koppelingen voor klanten. Je kunt ons ook om advies vragen.</p>
+    </div>
   </section>
 
   <section id="contact" aria-labelledby="contact-titel">
     <div class="contact-block">
       <p class="eyebrow">Contact</p>
-      <h2 id="contact-titel">Stuur een bericht</h2>
-      <p class="lead">Benieuwd wat ik voor je kan betekenen? Stuur mij een mail.</p>
+      <div class="invitation">
+        <h2 id="contact-titel">Iets dat we samen kunnen bouwen?</h2>
+        <a class="mail" href="mailto:mark@markmeijerman.nl">Mail me <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="lead">Ik hoor graag waar je mee bezig bent.</p>
 
-      <!-- e-mailadres: één plek, zowel de link als de zichtbare tekst -->
-      <p class="mail"><a href="mailto:mark@markmeijerman.nl">mark@markmeijerman.nl</a></p>
+      <p><a href="mailto:mark@markmeijerman.nl">mark@markmeijerman.nl</a></p>
 
       <ul class="contact-links">
         <li><a href="https://www.linkedin.com/in/mjmeijerman" target="_blank" rel="noopener">linkedin.com/in/mjmeijerman <span aria-hidden="true">↗</span></a></li>
