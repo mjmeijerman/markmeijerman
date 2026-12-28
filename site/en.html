@@ -27,12 +27,20 @@
     <p class="brand"><span class="mark" aria-hidden="true">MM</span> Mark Meijerman</p>
     <nav aria-label="Main menu">
       <ul>
-        <li><a href="#diensten">Services</a></li>
         <li><a href="#werk">Work</a></li>
+        <li><a href="#diensten">Services</a></li>
         <li><a href="#over">About</a></li>
         <li><a class="nav-cta" href="#contact">Contact</a></li>
         <li><a href="index.html" hreflang="nl" lang="nl">NL</a></li>
       </ul>
+      <details>
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="#werk">Work</a></li>
+          <li><a href="#diensten">Services</a></li>
+          <li><a href="#over">About</a></li>
+        </ul>
+      </details>
     </nav>
   </div>
 </header>
@@ -40,13 +48,69 @@
 <main id="inhoud">
 
   <section class="hero" aria-labelledby="hero-titel">
-    <p class="eyebrow">Independent · Halle, Achterhoek</p>
-    <h1 id="hero-titel">Mark Meijerman</h1>
-    <p class="lead">I have ten years of experience building and designing complex custom software systems. I like thinking through the hard problems with you, and I build solutions you can carry straight on with.</p>
-    <p class="actions">
-      <a class="button" href="#contact">Mail me</a>
-      <a class="button secondary" href="#werk">See the work</a>
-    </p>
+    <img class="hand" src="img/touch.webp" width="1860" height="845" alt="">
+    <div>
+      <h1 id="hero-titel">What I build<span>.</span></h1>
+      <p class="lead">Ten years of building custom software.<br>Now independent, based in Halle.</p>
+    </div>
+  </section>
+
+  <section id="werk" aria-labelledby="werk-titel">
+    <div class="toolbar">
+      <h2 id="werk-titel">Selected projects</h2>
+      <a href="#contact">Email me ↗</a>
+    </div>
+
+    <ul class="projects">
+      <li>
+        <a class="project" href="https://vakproef.nl" target="_blank" rel="noopener">
+          <span class="art"><img src="img/vakproef.webp" width="1200" height="800" alt=""></span>
+          <span class="project-title">Vakproef <span aria-hidden="true">↗</span></span>
+          <span class="project-note">Online learning environment. Build your own learning modules and tests, and reward your participants with a certificate.</span>
+          <span class="project-meta">vakproef.nl</span>
+        </a>
+      </li>
+      <li>
+        <a class="project" href="https://survivors.markmeijerman.eu" target="_blank" rel="noopener">
+          <span class="art"><img src="img/survivors.webp" width="1200" height="800" alt=""></span>
+          <span class="project-title">Survivors <span aria-hidden="true">↗</span></span>
+          <span class="project-note">A simple game, built as an experiment: several agents were set to work on it with as little human involvement as possible.</span>
+          <span class="project-meta">survivors.markmeijerman.eu</span>
+        </a>
+      </li>
+      <li>
+        <a class="project" href="https://see-horse.com" target="_blank" rel="noopener">
+          <span class="art"><img src="img/see-horse.webp" width="1200" height="800" alt=""></span>
+          <span class="project-title">See Horse <span aria-hidden="true">↗</span></span>
+          <span class="project-note">A tool to keep an eye on your horse from a distance using AI image recognition, and to get a nudge when something is not right.</span>
+          <span class="project-meta">see-horse.com</span>
+        </a>
+      </li>
+      <li>
+        <a class="project" href="https://jurysysteem.nl" target="_blank" rel="noopener">
+          <span class="art"><img src="img/jury.webp" width="1200" height="800" alt=""></span>
+          <span class="project-title">Jurysysteem <span aria-hidden="true">↗</span></span>
+          <span class="project-note">Advanced scoring system for gymnastics competitions. Judges enter the scores and the audience watches live.</span>
+          <span class="project-meta">jurysysteem.nl</span>
+        </a>
+      </li>
+      <li>
+        <a class="project" href="https://ace-fietsen.nl" target="_blank" rel="noopener">
+          <span class="art"><img src="img/ace.webp" width="1200" height="800" alt=""></span>
+          <span class="project-title">Ace Fietsen <span aria-hidden="true">↗</span></span>
+          <span class="project-note">Website for specialist maintenance of recumbents and trikes.</span>
+          <span class="project-meta">ace-fietsen.nl</span>
+        </a>
+      </li>
+      <li>
+        <a class="project" href="https://stikgezellig.nl" target="_blank" rel="noopener">
+          <span class="art"><img src="img/stik.webp" width="1200" height="800" alt=""></span>
+          <span class="project-title">Stikgezellig <span aria-hidden="true">↗</span></span>
+          <span class="project-note">Website for a sewing studio with courses.</span>
+          <span class="project-meta">stikgezellig.nl</span>
+        </a>
+      </li>
+    </ul>
   </section>
 
   <section id="diensten" aria-labelledby="diensten-titel">
@@ -69,57 +133,6 @@
         <p>I teach entrepreneurs to build their own website with AI. I also help developers who want to work better and faster with several agents at once.</p>
       </article>
     </div>
-  </section>
-
-  <section id="werk" aria-labelledby="werk-titel">
-    <p class="eyebrow">Portfolio</p>
-    <h2 id="werk-titel">What I have built as an independent</h2>
-    <p class="lead">A number of products I have built.</p>
-
-    <ul class="projects">
-      <li>
-        <a class="project" href="https://vakproef.nl" target="_blank" rel="noopener">
-          <span class="project-title">Vakproef <span aria-hidden="true">↗</span></span>
-          <span class="project-meta">vakproef.nl</span>
-          <span class="project-note">Online learning environment. Build your own learning modules and tests, and reward your participants with a certificate.</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://survivors.markmeijerman.eu" target="_blank" rel="noopener">
-          <span class="project-title">Survivors <span aria-hidden="true">↗</span></span>
-          <span class="project-meta">survivors.markmeijerman.eu</span>
-          <span class="project-note">A simple game, built as an experiment: several agents were set to work on it with as little human involvement as possible.</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://see-horse.com" target="_blank" rel="noopener">
-          <span class="project-title">See Horse <span aria-hidden="true">↗</span></span>
-          <span class="project-meta">see-horse.com</span>
-          <span class="project-note">A tool to keep an eye on your horse from a distance using AI image recognition, and to get a nudge when something is not right.</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://jurysysteem.nl" target="_blank" rel="noopener">
-          <span class="project-title">Jurysysteem <span aria-hidden="true">↗</span></span>
-          <span class="project-meta">jurysysteem.nl</span>
-          <span class="project-note">Advanced scoring system for gymnastics competitions. Judges enter the scores and the audience watches live.</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://ace-fietsen.nl" target="_blank" rel="noopener">
-          <span class="project-title">Ace Fietsen <span aria-hidden="true">↗</span></span>
-          <span class="project-meta">ace-fietsen.nl</span>
-          <span class="project-note">Website for specialist maintenance of recumbents and trikes.</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://stikgezellig.nl" target="_blank" rel="noopener">
-          <span class="project-title">Stikgezellig <span aria-hidden="true">↗</span></span>
-          <span class="project-meta">stikgezellig.nl</span>
-          <span class="project-note">Website for a sewing studio with courses.</span>
-        </a>
-      </li>
-    </ul>
   </section>
 
   <section id="over" aria-labelledby="over-titel">
