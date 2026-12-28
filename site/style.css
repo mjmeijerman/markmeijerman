@@ -96,13 +96,14 @@ h2 { font-size: clamp(2rem, 3.75vw, 3.4rem); line-height: 1.06; letter-spacing: 
 .toolbar h2::before { content: "⌁"; color: var(--accent); margin-right: .45em; }
 .projects, .services {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3.5rem min(1.8vw, 26px);
 }
+.projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project { display: flex; flex-direction: column; height: 100%; }
-.art { overflow: hidden; border-radius: 10px; }
-.meatspace {
-  grid-column: 1 / -1;
+.art { display: block; overflow: hidden; border-radius: 10px; }
+.meatspace { grid-column: 1 / -1; }
+.meatspace .project {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
   gap: 5%;
@@ -192,7 +193,7 @@ footer .inner { padding-block: 2rem; font-size: .95rem; }
   .toolbar { min-height: 40px; margin-bottom: 23px; }
   .toolbar h2 { font-size: 1.2rem; }
   .projects, .services { grid-template-columns: minmax(0, 1fr); }
-  .meatspace { display: block; }
+  .meatspace .project { display: block; }
   .project-title { margin-top: 16px; }
   .project-title span { width: 34px; height: 34px; }
   .project-note { font-size: 1.0625rem; }
