@@ -33,17 +33,7 @@ header .inner, .brand, nav, nav ul, .toolbar, .project-title {
 }
 header .inner { min-height: 105px; }
 .brand { color: var(--ink); font-size: 1.6rem; font-weight: bold; letter-spacing: -.06em; gap: .55rem; }
-.mark {
-  background: var(--accent);
-  color: var(--ground);
-  width: 2.05rem;
-  height: 1.6rem;
-  border-radius: .45rem;
-  display: grid;
-  place-items: center;
-  font: bold .82rem Georgia, serif;
-  letter-spacing: -.03em;
-}
+.mark { width: clamp(30px, 3vw, 36px); height: auto; }
 nav { font-size: 1rem; color: var(--muted); }
 nav ul { gap: min(2.7vw, 39px); }
 nav a, .toolbar a, .project, .mail a { text-decoration: none; }
@@ -111,7 +101,15 @@ h2 { font-size: clamp(2rem, 3.75vw, 3.4rem); line-height: 1.06; letter-spacing: 
 }
 .project { display: flex; flex-direction: column; height: 100%; }
 .art { overflow: hidden; border-radius: 10px; }
-.art img { width: 100%; height: auto; display: block; }
+.meatspace {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+.meatspace div { grid-column: 2 / -1; max-width: 29rem; }
+.meatspace img { border-radius: 10px; }
+.meatspace img, .art img { width: 100%; height: auto; display: block; }
 .project-title { margin: 20px 0 10px; font-weight: bold; color: var(--ink); }
 .project-title span {
   display: grid;
@@ -136,6 +134,22 @@ h2 { font-size: clamp(2rem, 3.75vw, 3.4rem); line-height: 1.06; letter-spacing: 
 }
 .eyebrow { margin-bottom: 1rem; }
 .services { margin-top: 3rem; }
+.service { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.service::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2rem;
+  margin-bottom: 1.25rem;
+  background: var(--accent);
+  clip-path: polygon(0 100%, 0 0, 25% 52%, 50% 0, 50% 100%, 40% 100%, 40% 37%, 25% 71%, 10% 37%, 10% 100%);
+}
+.service:nth-child(2)::before {
+  clip-path: polygon(0 0, 11% 0, 32% 65%, 50% 12%, 68% 65%, 89% 0, 100% 0, 68% 100%, 50% 47%, 32% 100%);
+}
+.service:nth-child(3)::before {
+  clip-path: polygon(0 100%, 25% 0, 50% 100%, 39% 100%, 25% 44%, 11% 100%, 0 100%, 50% 100%, 75% 0, 100% 100%, 89% 100%, 75% 44%, 61% 100%);
+}
 .service p, #over p:not(.eyebrow), .contact-block p:not(.eyebrow) { margin-top: 1rem; }
 #over { display: grid; grid-template-columns: 2fr 3fr; column-gap: 8%; }
 #over h2 { grid-row: 2 / span 3; }
@@ -178,6 +192,7 @@ footer .inner { padding-block: 2rem; font-size: .95rem; }
   .toolbar { min-height: 40px; margin-bottom: 23px; }
   .toolbar h2 { font-size: 1.2rem; }
   .projects, .services { grid-template-columns: minmax(0, 1fr); }
+  .meatspace { display: block; }
   .project-title { margin-top: 16px; }
   .project-title span { width: 34px; height: 34px; }
   .project-note { font-size: 1.0625rem; }

@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="x-default" href="https://markmeijerman.nl/">
 <link rel="canonical" href="https://markmeijerman.nl/en.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -24,7 +24,7 @@
 
 <header class="site-header">
   <div class="inner">
-    <p class="brand"><span class="mark" aria-hidden="true">MM</span> Mark Meijerman</p>
+    <p class="brand"><img class="mark" src="favicon.svg" width="36" height="36" alt=""> Mark Meijerman</p>
     <nav aria-label="Main menu">
       <ul>
         <li><a href="#werk">Work</a></li>
@@ -51,7 +51,7 @@
     <img class="hand" src="img/touch.webp" width="1860" height="845" alt="">
     <div>
       <h1 id="hero-titel">What I build<span>.</span></h1>
-      <p class="lead">Ten years of building custom software.<br>Now independent, based in Halle.</p>
+      <p class="lead">I’ve spent ten years building custom software.<br>Now I work for myself in Halle.</p>
     </div>
   </section>
 
@@ -66,7 +66,7 @@
         <a class="project" href="https://vakproef.nl" target="_blank" rel="noopener">
           <span class="art"><img src="img/vakproef.webp" width="1200" height="800" alt=""></span>
           <span class="project-title">Vakproef <span aria-hidden="true">↗</span></span>
-          <span class="project-note">Online learning environment. Build your own learning modules and tests, and reward your participants with a certificate.</span>
+          <span class="project-note">With Vakproef you can create your own online lessons and tests, then award certificates to participants who pass.</span>
           <span class="project-meta">vakproef.nl</span>
         </a>
       </li>
@@ -74,15 +74,15 @@
         <a class="project" href="https://survivors.markmeijerman.eu" target="_blank" rel="noopener">
           <span class="art"><img src="img/survivors.webp" width="1200" height="800" alt=""></span>
           <span class="project-title">Survivors <span aria-hidden="true">↗</span></span>
-          <span class="project-note">A simple game, built as an experiment: several agents were set to work on it with as little human involvement as possible.</span>
+          <span class="project-note">How far can a few AI agents get if I stay out of their way? I used this little game to find out.</span>
           <span class="project-meta">survivors.markmeijerman.eu</span>
         </a>
       </li>
       <li>
         <a class="project" href="https://see-horse.com" target="_blank" rel="noopener">
-          <span class="art"><img src="img/see-horse.webp" width="1200" height="800" alt=""></span>
+          <span class="art"><img src="img/see-horse.webp" width="1536" height="1024" alt=""></span>
           <span class="project-title">See Horse <span aria-hidden="true">↗</span></span>
-          <span class="project-note">A tool to keep an eye on your horse from a distance using AI image recognition, and to get a nudge when something is not right.</span>
+          <span class="project-note">Keep an eye on your horse when you’re away from the stables. See Horse uses AI to check the camera feed and alerts you if something looks wrong.</span>
           <span class="project-meta">see-horse.com</span>
         </a>
       </li>
@@ -90,7 +90,7 @@
         <a class="project" href="https://jurysysteem.nl" target="_blank" rel="noopener">
           <span class="art"><img src="img/jury.webp" width="1200" height="800" alt=""></span>
           <span class="project-title">Jurysysteem <span aria-hidden="true">↗</span></span>
-          <span class="project-note">Advanced scoring system for gymnastics competitions. Judges enter the scores and the audience watches live.</span>
+          <span class="project-note">When you’re in the stands at a gymnastics meet, you want to know the score too. You can follow along live as the judges enter their marks.</span>
           <span class="project-meta">jurysysteem.nl</span>
         </a>
       </li>
@@ -98,7 +98,7 @@
         <a class="project" href="https://ace-fietsen.nl" target="_blank" rel="noopener">
           <span class="art"><img src="img/ace.webp" width="1200" height="800" alt=""></span>
           <span class="project-title">Ace Fietsen <span aria-hidden="true">↗</span></span>
-          <span class="project-note">Website for specialist maintenance of recumbents and trikes.</span>
+          <span class="project-note">The Ace Fietsen site tells you where to get specialist maintenance for your recumbent bike or trike.</span>
           <span class="project-meta">ace-fietsen.nl</span>
         </a>
       </li>
@@ -106,48 +106,56 @@
         <a class="project" href="https://stikgezellig.nl" target="_blank" rel="noopener">
           <span class="art"><img src="img/stik.webp" width="1200" height="800" alt=""></span>
           <span class="project-title">Stikgezellig <span aria-hidden="true">↗</span></span>
-          <span class="project-note">Website for a sewing studio with courses.</span>
+          <span class="project-note">Want to learn to sew? You’ll find the classes on this sewing studio’s website.</span>
           <span class="project-meta">stikgezellig.nl</span>
         </a>
+      </li>
+      <li class="meatspace">
+        <img src="img/meatspace.webp" width="1536" height="1024" alt="">
+        <div>
+          <h3 class="project-title">Meatspace</h3>
+          <p class="project-note">A 3D office in your browser. You join the meeting as a sausage, with your webcam feed on a tiny monitor for a face.</p>
+          <p class="project-meta">3D web app</p>
+        </div>
       </li>
     </ul>
   </section>
 
   <section id="diensten" aria-labelledby="diensten-titel">
     <p class="eyebrow">Services</p>
-    <h2 id="diensten-titel">What I can do for you</h2>
+    <h2 id="diensten-titel">How can I help?</h2>
 
     <div class="services">
       <article class="service">
-        <h3>AI and agentic engineering in your team</h3>
-        <p>I help software teams work faster and smarter with AI. Together we set up your process flow around the AI solution you have chosen.</p>
+        <h3>AI for your software team</h3>
+        <p>Already picked an AI tool? I’ll sit down with your team to see how you build software today. Together we’ll work out which tasks you can give an agent and how that fits into your day.</p>
       </article>
 
       <article class="service">
         <h3>Custom software and integrations</h3>
-        <p>I build custom software you can actually use straight away. I write my software so that other developers can carry on with it.</p>
+        <p>I build software around the way you work and connect it to your existing systems. I write the code so another developer can pick up where I left off.</p>
       </article>
 
       <article class="service">
         <h3>AI courses and coaching</h3>
-        <p>I teach entrepreneurs to build their own website with AI. I also help developers who want to work better and faster with several agents at once.</p>
+        <p>I teach business owners how to build their own websites with AI. If you’re a developer, I can show you how to run several agents at once without losing track of their work.</p>
       </article>
     </div>
   </section>
 
   <section id="over" aria-labelledby="over-titel">
     <p class="eyebrow">About me</p>
-    <h2 id="over-titel">After ten years employed, now self-employed</h2>
-    <p>I worked as a senior backend developer and technical architect from April 2016 to December 2025. Before that, a year at Leaseweb. The work was building complex custom software and modernising old applications.</p>
-    <p>I studied at TU Delft: MSc Transport Infrastructure and Logistics and BSc Applied Physics, with a minor in Education on the side. I spent years as a gymnastics coach (NOC*NSF 4) with groups on the mat, which in practice means I can explain things patiently.</p>
-    <p>I am part of a collaboration at <a href="https://meatproxies.net" target="_blank" rel="noopener">meatproxies.net</a> with two other developers of a high calibre. We build custom software, our own products and integrations, and provide advice.</p>
+    <h2 id="over-titel">After ten years as an employee, I work for myself</h2>
+    <p>From April 2016 to December 2025 I worked as a senior backend developer and technical architect. I built complex custom software and modernised existing applications. Before that I spent a year at Leaseweb.</p>
+    <p>I spent years on the gym floor as a gymnastics coach (NOC*NSF 4). That taught me to be patient and find another way to explain something the second time around. At TU Delft I earned a BSc in Applied Physics with a minor in Education and an MSc in Transport Infrastructure and Logistics.</p>
+    <p>At <a href="https://meatproxies.net" target="_blank" rel="noopener">meatproxies.net</a> I work with two other experienced developers. We build our own products as well as custom software and integrations for clients. We also offer advice.</p>
   </section>
 
   <section id="contact" aria-labelledby="contact-titel">
     <div class="contact-block">
       <p class="eyebrow">Contact</p>
-      <h2 id="contact-titel">Send a message</h2>
-      <p class="lead">Curious what I can do for you? Send me an email.</p>
+      <h2 id="contact-titel">Email me</h2>
+      <p class="lead">What are you working on? A few lines are enough to get us started.</p>
 
       <!-- email address: one place, both the link and the visible text -->
       <p class="mail"><a href="mailto:mark@markmeijerman.nl">mark@markmeijerman.nl</a></p>
