@@ -198,13 +198,16 @@
 <dialog id="contact" class="contact-dialog" aria-labelledby="contact-titel">
   <form method="dialog" class="contact-panel">
     <button type="submit" class="dialog-close" aria-label="Close">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M12 4v16"/></svg>
     </button>
-    <p class="eyebrow">Contact</p>
-    <h2 id="contact-titel">Something we can build together?</h2>
-    <p>I’d love to hear what you’re working on.</p>
-    <a class="dialog-mail" href="mailto:mark@markmeijerman.nl">mark@markmeijerman.nl</a>
-    <button type="button" class="copy-btn" data-copy="mark@markmeijerman.nl" data-copied="Email address copied." data-failed="Copying failed. Select the email address above and copy it by hand.">Copy email address</button>
+    <h2 id="contact-titel">Contact<span>.</span></h2>
+    <p>Have a question or an idea I can help with? I’d be happy to think it through with you.</p>
+    <div class="dialog-mail-row">
+      <a class="dialog-mail" href="mailto:mark@markmeijerman.nl">mark@markmeijerman.nl</a>
+      <button type="button" class="copy-btn" data-copy="mark@markmeijerman.nl" data-copied="Email address copied." data-failed="Copying failed. Select the email address above and copy it by hand." aria-label="Copy email address">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/></svg>
+      </button>
+    </div>
     <p class="copy-status" role="status" data-copy-status></p>
   </form>
 </dialog>
