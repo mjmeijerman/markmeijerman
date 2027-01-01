@@ -229,16 +229,16 @@ html:has(dialog[open]) { overflow: hidden; }
 .contact-panel {
   position: relative;
   display: block;
-  padding: clamp(28px, 3.7vw, 56px);
+  padding: clamp(36px, 5.2vw, 72px);
 }
-.contact-panel .eyebrow { display: none; }
 .contact-panel h2 {
   display: block;
-  margin: 1rem 0 1.25rem;
+  margin: 0 0 1.25rem;
   font-size: clamp(2.2rem, 4vw, 3.6rem);
   line-height: 1.02;
   letter-spacing: -.07em;
 }
+.contact-panel h2 span { color: var(--accent); }
 .contact-panel p {
   margin-top: 1rem;
   font-size: 1.1rem;
@@ -278,16 +278,19 @@ html:has(dialog[open]) { overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   border-top: 1px solid #373533;
-  margin-top: 1.5rem;
-  padding-top: 20px;
+  margin-top: 1.75rem;
+  padding-top: 24px;
 }
 .dialog-mail {
-  color: var(--accent);
+  color: var(--ink);
   font-size: clamp(1.05rem, 3.6vw, 1.45rem);
   font-weight: bold;
   letter-spacing: -.04em;
+  text-decoration: none;
 }
+.dialog-mail:hover { color: var(--accent); }
 .copy-btn {
   display: grid;
   place-items: center;
@@ -316,7 +319,8 @@ html:has(dialog[open]) { overflow: hidden; }
   transform: translate(.5px, .5px);
 }
 .copy-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--ground); }
-.contact-panel .copy-status { margin-top: 8px; min-height: 1.2rem; font-size: .9rem; color: var(--accent); }
+.contact-panel .copy-status { margin-top: 12px; font-size: .9rem; color: var(--accent); }
+.contact-panel .copy-status:empty { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hand-wrap::after { animation: none; opacity: .8; }
@@ -360,7 +364,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .project-title { margin-top: 16px; }
   .project-title span { width: 34px; height: 34px; }
   .project-note { font-size: 1.0625rem; }
-  .contact-panel { padding: 26px 20px; }
+  .contact-panel { padding: 32px 24px; }
   section:not(.hero) { padding-block: 3rem; }
 }
 @media (max-width: 475px) {
