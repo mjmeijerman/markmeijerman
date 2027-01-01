@@ -18,6 +18,7 @@
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhoud">Skip to the content</a>
@@ -30,7 +31,9 @@
         <li><a href="#werk">Work</a></li>
         <li><a href="#diensten">Services</a></li>
         <li><a href="#over">About</a></li>
-        <li><a class="nav-cta" href="#contact">Contact</a></li>
+        <li><button type="button" class="contact-btn" data-contact-open aria-label="Contact" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+        </button></li>
         <li><a href="index.html" hreflang="nl" lang="nl">NL</a></li>
       </ul>
       <details>
@@ -48,7 +51,7 @@
 <main id="inhoud">
 
   <section class="hero" aria-labelledby="hero-titel">
-    <img class="hand" src="img/touch.webp" width="1860" height="845" alt="">
+    <span class="hand-wrap"><img class="hand" src="img/touch.webp" width="1860" height="845" alt=""></span>
     <div>
       <h1 id="hero-titel">What I build<span>.</span></h1>
       <p class="lead">I’ve been building custom software for ten years.<br>These days I work from Halle in the Achterhoek.</p>
@@ -58,7 +61,6 @@
   <section id="werk" aria-labelledby="werk-titel">
     <div class="toolbar">
       <h2 id="werk-titel">Selected projects</h2>
-      <a href="#contact">Email me ↗</a>
     </div>
 
     <ul class="projects">
@@ -178,21 +180,8 @@
       <p>From April 2016 to December 2025 I worked as a senior backend developer and technical architect. I built complex custom software and modernised existing applications. Before that I spent a year at Leaseweb.</p>
       <p>I spent years on the gym floor as a gymnastics coach (NOC*NSF 4). That taught me to be patient and find another way to explain something the second time around. At TU Delft I earned a BSc in Applied Physics with a minor in Education and an MSc in Transport Infrastructure and Logistics.</p>
       <p>At <a href="https://meatproxies.net" target="_blank" rel="noopener">meatproxies.net</a> I work with two other experienced developers. We build our own products as well as custom software and integrations for clients. We also offer advice.</p>
-    </div>
-  </section>
-
-  <section id="contact" aria-labelledby="contact-titel">
-    <div class="contact-block">
-      <p class="eyebrow">Contact</p>
-      <div class="invitation">
-        <h2 id="contact-titel">Something we can build together?</h2>
-        <a class="mail" href="mailto:mark@markmeijerman.nl">Email me <span aria-hidden="true">↗</span></a>
-      </div>
-      <p class="lead">I’d love to hear what you’re working on.</p>
-
-      <p><a href="mailto:mark@markmeijerman.nl">mark@markmeijerman.nl</a></p>
-
-      <ul class="contact-links">
+      <ul class="about-links">
+        <li><a href="mailto:mark@markmeijerman.nl">mark@markmeijerman.nl</a></li>
         <li><a href="https://www.linkedin.com/in/mjmeijerman" target="_blank" rel="noopener">linkedin.com/in/mjmeijerman <span aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
@@ -205,6 +194,20 @@
     <p><strong>Mark Meijerman</strong>, senior backend architect and AI engineer, Halle (Achterhoek). KvK 72266244, VAT ID NL002178984B95.</p>
   </div>
 </footer>
+
+<dialog id="contact" class="contact-dialog" aria-labelledby="contact-titel">
+  <form method="dialog" class="contact-panel">
+    <button type="submit" class="dialog-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-titel">Something we can build together?</h2>
+    <p>I’d love to hear what you’re working on.</p>
+    <a class="dialog-mail" href="mailto:mark@markmeijerman.nl">mark@markmeijerman.nl</a>
+    <button type="button" class="copy-btn" data-copy="mark@markmeijerman.nl" data-copied="Email address copied." data-failed="Copying failed. Select the email address above and copy it by hand.">Copy email address</button>
+    <p class="copy-status" role="status" data-copy-status></p>
+  </form>
+</dialog>
 
 </body>
 </html>
